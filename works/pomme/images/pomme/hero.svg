@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 520">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="55%"><stop offset="0" stop-color="#FFE3EC"/><stop offset="1" stop-color="#FFC9DA"/></radialGradient>
+    <linearGradient id="hair" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A9674F"/><stop offset="1" stop-color="#7E4634"/></linearGradient>
+  </defs>
+  <circle cx="260" cy="260" r="240" fill="url(#bg)"/>
+  <!-- sparkles -->
+  <g fill="#fff"><path d="M78 150l6 16 16 6-16 6-6 16-6-16-16-6 16-6z"/><path d="M440 120l5 12 12 5-12 5-5 12-5-12-12-5 12-5z"/><path d="M430 380l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/></g>
+  <!-- hair back -->
+  <path d="M140 250c0-95 55-160 120-160s120 65 120 160v120c0 25-20 40-45 40H185c-25 0-45-15-45-40z" fill="url(#hair)"/>
+  <!-- body -->
+  <path d="M150 520c0-70 50-115 110-115s110 45 110 115z" fill="#9ED9CC"/>
+  <path d="M225 405h70v20c0 18-16 30-35 30s-35-12-35-30z" fill="#FFE1D2"/>
+  <!-- face -->
+  <ellipse cx="260" cy="270" rx="92" ry="100" fill="#FFE8DC"/>
+  <!-- bangs -->
+  <path d="M165 250c5-80 50-125 95-125s95 45 98 125c-30-8-55-30-68-62-20 35-70 60-125 62z" fill="url(#hair)"/>
+  <!-- eyes -->
+  <g fill="#4A2E26"><ellipse cx="222" cy="285" rx="11" ry="14"/><ellipse cx="298" cy="285" rx="11" ry="14"/></g>
+  <g fill="#fff"><circle cx="226" cy="280" r="4"/><circle cx="302" cy="280" r="4"/></g>
+  <!-- cheeks -->
+  <g fill="#FF9CB8" opacity=".55"><ellipse cx="200" cy="318" rx="18" ry="10"/><ellipse cx="320" cy="318" rx="18" ry="10"/></g>
+  <path d="M245 325q15 14 30 0" stroke="#C4556E" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <!-- ribbon -->
+  <g transform="translate(330 150) rotate(20)">
+    <path d="M0 0l-48-26c-8-4-16 2-14 10l8 38c2 8 12 10 18 4z" fill="#FF7AA2"/>
+    <path d="M0 0l48-26c8-4 16 2 14 10l-8 38c-2 8-12 10-18 4z" fill="#FF7AA2"/>
+    <circle r="12" fill="#FF5C8E"/>
+  </g>
+  <!-- scissors -->
+  <g transform="translate(410 270) rotate(-30)">
+    <circle cx="-14" cy="40" r="14" fill="none" stroke="#FF7AA2" stroke-width="7"/>
+    <circle cx="14" cy="40" r="14" fill="none" stroke="#FF7AA2" stroke-width="7"/>
+    <path d="M-8 28L10-40M8 28L-10-40" stroke="#B8C2CC" stroke-width="7" stroke-linecap="round"/>
+  </g>
+  <!-- comb -->
+  <g transform="translate(95 330) rotate(-15)">
+    <rect x="-40" y="-10" width="80" height="18" rx="6" fill="#FFD36E"/>
+    <g stroke="#FFD36E" stroke-width="5" stroke-linecap="round"><path d="M-32 8v18M-20 8v18M-8 8v18M4 8v18M16 8v18M28 8v18"/></g>
+  </g>
+  <!-- hearts -->
+  <g fill="#FF7AA2"><path d="M110 80c0-10 14-14 18-4 4-10 18-6 18 4 0 12-18 22-18 22s-18-10-18-22z"/><path d="M400 450c0-8 11-11 14-3 3-8 14-5 14 3 0 9-14 17-14 17s-14-8-14-17z" fill="#9ED9CC"/></g>
+</svg>

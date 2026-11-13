@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0E7255">
+<title>ささっと家計簿</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<style>
+:root{
+  --bg:#EEF2EF; --surface:#FFFFFF; --sunk:#E3E9E5; --line:#D2DBD6;
+  --fg:#16211C; --muted:#5D6B64;
+  --accent:#0E7255; --accent-ink:#FFFFFF; --accent-soft:#D5EBE2;
+  --out:#B9442B; --in:#2A7A49; --warn:#B7791F;
+  --display:"Dela Gothic One","Hiragino Sans","Yu Gothic",sans-serif;
+  --body:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic","Meiryo",system-ui,sans-serif;
+  --r:12px; color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#101614; --surface:#18201D; --sunk:#0C110F; --line:#2A3530;
+  --fg:#E6EEEA; --muted:#94A39C;
+  --accent:#4CC29A; --accent-ink:#0B1A14; --accent-soft:#1D3A2F;
+  --out:#F08A70; --in:#6FCF93; --warn:#E3B45A; color-scheme:dark}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-top:calc(20px + env(safe-area-inset-top,0px));padding-bottom:calc(60px + env(safe-area-inset-bottom,0px))}
+[hidden]{display:none!important}
+.wrap{max-width:620px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+.num{font-variant-numeric:tabular-nums}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+h1{font-family:var(--display);font-weight:400;font-size:20px;margin:0;letter-spacing:.02em}
+h2{font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--muted);margin:0 0 10px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.month{display:flex;align-items:center;gap:4px}
+.month button{border:1px solid var(--line);background:var(--surface);border-radius:999px;width:34px;height:34px}
+.month span{min-width:96px;text-align:center;font-weight:700}
+.banner{background:var(--accent-soft);border-radius:var(--r);padding:10px 14px;font-size:13px}
+.banner.warn{background:color-mix(in srgb,var(--warn) 18%,var(--surface))}
+.sum{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px;display:grid;gap:12px}
+.sum-row{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.big{font-family:var(--display);font-size:clamp(30px,9vw,42px);line-height:1.1}
+.big.neg{color:var(--out)}
+.label{font-size:12px;color:var(--muted);letter-spacing:.06em}
+.meter{height:10px;background:var(--sunk);border-radius:999px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--accent);border-radius:999px;transition:width .3s}
+.meter i.warn{background:var(--warn)} .meter i.over{background:var(--out)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stats div{background:var(--sunk);border-radius:8px;padding:8px 10px;min-width:0}
+.stats b{display:block;font-size:16px}
+.pad{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;display:grid;gap:12px}
+.seg{display:inline-flex;background:var(--sunk);border-radius:999px;padding:3px}
+.seg button{border:0;background:none;border-radius:999px;padding:4px 14px;font-weight:700;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--fg);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.seg button[aria-pressed="true"][data-t="out"]{color:var(--out)}
+.seg button[aria-pressed="true"][data-t="in"]{color:var(--in)}
+.qline{display:flex;gap:8px}
+.qline input{flex:1;min-width:0;border:1.5px solid var(--line);background:var(--bg);border-radius:10px;padding:12px 14px;font-size:17px}
+.qline input:focus{border-color:var(--accent);outline:none}
+.btn{border:0;background:var(--accent);color:var(--accent-ink);border-radius:10px;padding:0 18px;font-weight:700;white-space:nowrap}
+.btn:disabled{opacity:.45;cursor:default}
+.ghost{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:8px 14px;font-weight:500}
+.danger{border:1px solid var(--out);background:var(--surface);color:var(--out);border-radius:10px;padding:8px 14px;font-weight:700}
+.preview{font-size:13px;color:var(--muted);min-height:1.6em}
+.preview b{color:var(--fg)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 12px;font-size:13px}
+.chip[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.quick{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.quick button{border:1px dashed var(--line);background:var(--bg);border-radius:10px;padding:8px 10px;text-align:left;display:grid;line-height:1.35;min-width:0}
+.quick button:hover{border-color:var(--accent);border-style:solid}
+.quick small{color:var(--muted);font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row2{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.row2 input[type=date]{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:4px 8px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.cats{display:grid;gap:8px}
+.cat{display:grid;grid-template-columns:5.5em 1fr auto;gap:10px;align-items:center;font-size:14px}
+.bar{height:8px;background:var(--sunk);border-radius:999px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);opacity:.8}
+.fixed{display:grid;gap:6px}
+.fx{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:14px;padding:4px 0;border-bottom:1px solid var(--line)}
+.fx button{border:0;background:none;color:var(--muted);padding:2px 6px}
+.fxadd{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.fxadd input,.fxadd select{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:6px 8px;min-width:0}
+.fxadd input[type=text]{flex:1 1 8em} .fxadd input[type=number]{width:7em}
+.fxdo{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:12px}
+.day{display:grid;gap:2px}
+.day h3{font-size:12px;color:var(--muted);margin:12px 0 2px;display:flex;justify-content:space-between;font-weight:500}
+.it{display:grid;grid-template-columns:auto 1fr auto auto;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line)}
+.tag{font-size:11px;background:var(--sunk);border-radius:6px;padding:1px 7px;white-space:nowrap}
+.it .memo{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.amt.out{color:var(--out)} .amt.in{color:var(--in)}
+.it button{border:0;background:none;color:var(--muted);font-size:16px;padding:0 4px}
+.empty{color:var(--muted);font-size:14px;padding:12px 0}
+details summary{cursor:pointer;font-weight:700;font-size:14px}
+.set{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px;font-size:14px}
+.set input{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:6px 8px;width:9em}
+.sub{margin-top:18px;padding-top:14px;border-top:1px solid var(--line);display:grid;gap:8px}
+.sub h3{font-size:14px;margin:0}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+textarea{width:100%;min-height:90px;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:8px;font-size:12px;font-family:ui-monospace,Menlo,monospace}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom,0px));background:var(--fg);color:var(--bg);border-radius:999px;padding:9px 10px 9px 18px;display:flex;gap:12px;align-items:center;font-size:14px;box-shadow:0 6px 20px rgba(0,0,0,.2);max-width:calc(100% - 32px);z-index:5}
+.toast button{border:0;background:var(--accent);color:var(--accent-ink);border-radius:999px;padding:4px 12px;font-weight:700}
+.help{font-size:12px;color:var(--muted)}
+footer{text-align:center;font-size:11px;color:var(--muted)}
+@media (max-width:420px){.stats b{font-size:14px}.cat{grid-template-columns:4.5em 1fr auto}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <h1>ささっと家計簿</h1>
+    <div class="month">
+      <button id="prevM" aria-label="前の月">‹</button>
+      <span id="monthLabel" class="num"></span>
+      <button id="nextM" aria-label="次の月">›</button>
+    </div>
+  </div>
+
+  <div class="banner warn" id="noStore" hidden>このブラウザでは記録を保存できません（プライベートモードなど）。通常のモードで開いてください。</div>
+  <div class="banner" id="backupHint" hidden>最後のバックアップから2週間以上たっています。<button class="ghost" id="hintBackup" style="padding:3px 10px;margin-left:6px">今すぐバックアップ</button></div>
+
+  <section class="sum" aria-label="今月のまとめ">
+    <div class="sum-row">
+      <div>
+        <div class="label">今月あと使える額</div>
+        <div class="big num" id="remain">¥0</div>
+      </div>
+      <div style="text-align:right">
+        <div class="label">1日あたり</div>
+        <div class="num" style="font-weight:700;font-size:18px" id="perDay">¥0</div>
+      </div>
+    </div>
+    <div class="meter" aria-hidden="true"><i id="meter" style="width:0"></i></div>
+    <div class="stats">
+      <div><span class="label">支出</span><b class="num" id="sOut">¥0</b></div>
+      <div><span class="label">収入</span><b class="num" id="sIn">¥0</b></div>
+      <div><span class="label">予算</span><b class="num" id="sBudget">¥0</b></div>
+    </div>
+  </section>
+
+  <section class="pad" aria-label="記録する">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+      <div class="seg" role="group" aria-label="支出か収入か">
+        <button data-t="out" aria-pressed="true">支出</button>
+        <button data-t="in" aria-pressed="false">収入</button>
+      </div>
+      <div class="row2"><label for="date">日付</label><input type="date" id="date"></div>
+    </div>
+    <form class="qline" id="qform" autocomplete="off">
+      <input id="q" placeholder="例: ランチ 850 / 昨日 スーパー 2300" aria-label="メモと金額">
+      <button class="btn" id="addBtn" disabled>記録</button>
+    </form>
+    <div class="preview" id="preview"></div>
+    <div class="chips" id="catChips" role="group" aria-label="カテゴリ"></div>
+    <div>
+      <h2 style="margin-top:4px">ワンタップ記録 <span class="help" style="letter-spacing:0;font-weight:400">よく使う記録から自動で並びます</span></h2>
+      <div class="quick" id="quick"></div>
+    </div>
+  </section>
+
+  <section class="card" aria-label="カテゴリ別">
+    <h2>カテゴリ別の支出</h2>
+    <div class="cats" id="cats"></div>
+  </section>
+
+  <section class="card" aria-label="固定費">
+    <h2>毎月の固定費</h2>
+    <div class="fixed" id="fixedList"></div>
+    <form class="fxadd" id="fxForm">
+      <input type="text" id="fxName" placeholder="家賃" aria-label="固定費の名前">
+      <input type="number" id="fxAmt" placeholder="80000" min="1" aria-label="金額">
+      <select id="fxCat" aria-label="カテゴリ"></select>
+      <button class="ghost">追加</button>
+    </form>
+    <div class="fxdo">
+      <span class="help" id="fxStatus"></span>
+      <button class="btn" id="fxRun" style="padding:9px 16px">今月分をまとめて記録</button>
+    </div>
+  </section>
+
+  <section class="card" aria-label="履歴">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+      <h2 style="margin:0">この月の記録</h2>
+      <button class="ghost" id="copyCsv" style="font-size:13px;padding:5px 12px">CSVをコピー</button>
+    </div>
+    <div id="hist"></div>
+  </section>
+
+  <details class="card" id="settingsBox">
+    <summary>設定・バックアップ</summary>
+    <div class="set">
+      <label for="budget">月の予算（支出）</label>
+      <input type="number" id="budget" min="0" step="1000" class="num">
+      <span>円</span>
+    </div>
+    <p class="help">入力のコツ: 「昨日」「おととい」で日付が変わります。「給料」「ボーナス」などは自動で収入になります。「1.2万」のような書き方もできます。</p>
+
+    <div class="sub">
+      <h3>バックアップ</h3>
+      <p class="help" style="margin:0">記録はこのブラウザの中だけに保存されています。ブラウザのデータを消したり端末を変えたりすると消えるので、ときどきバックアップしてください。<span id="lastBackup"></span></p>
+      <div class="btns">
+        <button class="btn" id="exportFile" style="padding:8px 14px">ファイルに保存</button>
+        <button class="ghost" id="importFileBtn">ファイルから戻す</button>
+        <input type="file" id="importFile" accept=".json,application/json,text/plain" hidden>
+      </div>
+      <details>
+        <summary class="help" style="font-weight:500">ファイル保存がうまくいかないとき（テキストで保存・復元）</summary>
+        <div style="display:grid;gap:8px;margin-top:8px">
+          <div class="btns"><button class="ghost" id="copyBackup">バックアップをテキストでコピー</button></div>
+          <label class="help" for="pasteBox">コピーしておいたテキストを貼り付けて復元:</label>
+          <textarea id="pasteBox" placeholder="ここに貼り付け"></textarea>
+          <div class="btns"><button class="ghost" id="pasteRestore">貼り付けた内容で復元</button></div>
+        </div>
+      </details>
+    </div>
+
+    <div class="sub">
+      <h3>データの削除</h3>
+      <div class="btns">
+        <button class="danger" id="wipe">すべての記録と設定を削除</button>
+        <button class="danger" id="wipeYes" hidden>本当に削除する（元に戻せません）</button>
+        <button class="ghost" id="wipeNo" hidden>やめる</button>
+      </div>
+    </div>
+  </details>
+
+  <footer>ささっと家計簿 ver 1.0</footer>
+</div>
+<div class="toast" id="toast" hidden><span id="toastMsg"></span><button id="toastUndo">取り消す</button></div>
+
+<script>
+(function(){
+"use strict";
+var KEY = "sasatto-kakeibo-v1";
+var CATS = ["食費","外食","日用品","交通","趣味","衣服","住まい","光熱費","通信","医療","交際","その他"];
+var IN_CATS = ["給料","副収入","その他収入"];
+var KW = [
+  ["外食",/ランチ|ディナー|カフェ|スタバ|居酒屋|外食|マック|ラーメン|寿司|焼肉|ドトール|定食|弁当/],
+  ["交際",/プレゼント|ご祝儀|お土産|飲み会|交際/],
+  ["食費",/スーパー|食材|野菜|肉|魚|パン|米|コンビニ|セブン|ローソン|ファミマ|おやつ|飲み物/],
+  ["日用品",/ドラッグ|洗剤|ティッシュ|日用|薬局|100均|ダイソー|シャンプー|トイレ/],
+  ["交通",/電車|バス|タクシー|ガソリン|駐車|suica|Suica|パスモ|新幹線|高速|定期/],
+  ["趣味",/本|漫画|映画|ゲーム|サブスク|ネトフリ|Netflix|ライブ|チケット|アマゾン|Amazon/],
+  ["衣服",/服|靴|ユニクロ|GU|クリーニング|美容院|カット/],
+  ["住まい",/家賃|管理費|家具|ニトリ|IKEA/],
+  ["光熱費",/電気|ガス代|水道/],
+  ["通信",/携帯|スマホ|ネット|Wi-?Fi|通信/],
+  ["医療",/病院|歯医者|処方|医療|クリニック/]
+];
+var IN_KW = [["給料",/給料|給与|月給/],["副収入",/ボーナス|賞与|副業|報酬|売上|メルカリ|お小遣い|小遣い/]];
+
+function $(id){ return document.getElementById(id); }
+function yen(n){ return (n<0?"-":"")+"¥"+Math.abs(Math.round(n)).toLocaleString("ja-JP"); }
+function pad2(n){ return String(n).padStart(2,"0"); }
+function ymd(d){ return d.getFullYear()+"-"+pad2(d.getMonth()+1)+"-"+pad2(d.getDate()); }
+function today(){ return ymd(new Date()); }
+function newId(){ return Date.now().toString(36)+Math.random().toString(36).slice(2,8); }
+function esc(s){ return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
+
+/* ---------- state & storage ---------- */
+var state = {entries:[], settings:{budget:150000, fixed:[], fixedDone:{}}, lastBackup:0};
+var storageOk = true;
+function load(){
+  try{
+    var raw = localStorage.getItem(KEY);
+    if(raw){ var s = JSON.parse(raw); state = normalize(s); }
+  }catch(e){ storageOk = false; }
+}
+function persist(){
+  try{ localStorage.setItem(KEY, JSON.stringify(state)); storageOk = true; }
+  catch(e){ storageOk = false; }
+  $("noStore").hidden = storageOk;
+}
+function normalize(s){
+  if(!s || !Array.isArray(s.entries)) throw new Error("bad");
+  var st = s.settings || {};
+  return {
+    entries: s.entries.filter(function(e){ return e && typeof e.amount==="number" && /^\d{4}-\d{2}-\d{2}$/.test(e.date); })
+      .map(function(e){ return {id:String(e.id||newId()), type:e.type==="in"?"in":"out", amount:Math.round(e.amount), cat:String(e.cat||"その他"), memo:String(e.memo||""), date:e.date, ts:Number(e.ts)||0}; }),
+    settings: {budget: Number(st.budget)>=0 ? Number(st.budget) : 150000, fixed: Array.isArray(st.fixed)?st.fixed:[], fixedDone: st.fixedDone||{}},
+    lastBackup: Number(s.lastBackup)||0
+  };
+}
+
+var type="out", pickedCat=null, view=new Date(); view.setDate(1);
+var lastAddedIds=[];
+
+/* ---------- parsing ---------- */
+function parse(text){
+  var t = text.trim(); if(!t) return null;
+  var date = $("date").value || today();
+  var base = new Date();
+  if(/おととい|一昨日/.test(t)){ base.setDate(base.getDate()-2); date=ymd(base); t=t.replace(/おととい|一昨日/,""); }
+  else if(/昨日|きのう/.test(t)){ base.setDate(base.getDate()-1); date=ymd(base); t=t.replace(/昨日|きのう/,""); }
+  t = t.normalize ? t.normalize("NFKC") : t;
+  var m = t.match(/[¥￥]?\s*(\d[\d,]*(?:\.\d+)?)\s*(万|千)?\s*円?/);
+  if(!m) return {amount:0};
+  var amount = parseFloat(m[1].replace(/,/g,""));
+  if(m[2]==="万") amount*=10000; else if(m[2]==="千") amount*=1000;
+  amount = Math.round(amount);
+  var memo = (t.slice(0,m.index)+" "+t.slice(m.index+m[0].length)).replace(/\s+/g," ").trim();
+  var tp = type, cat = pickedCat;
+  if(!pickedCat){
+    var inHit = IN_KW.find(function(k){ return k[1].test(memo); });
+    if(inHit){ tp="in"; cat=inHit[0]; }
+  }
+  if(!cat){
+    if(tp==="in") cat="その他収入";
+    else { var k = KW.find(function(k){ return k[1].test(memo); }); cat = k?k[0]:(guessFromHistory(memo)||"その他"); }
+  }
+  if(pickedCat) tp = IN_CATS.indexOf(pickedCat)>=0 ? "in" : "out";
+  return {amount:amount, memo:memo, date:date, type:tp, cat:cat};
+}
+function guessFromHistory(memo){
+  if(!memo) return null;
+  var e = state.entries.find(function(x){ return x.memo===memo && x.type==="out"; });
+  return e ? e.cat : null;
+}
+
+/* ---------- rendering ---------- */
+function monthKey(d){ return d.getFullYear()+"-"+pad2(d.getMonth()+1); }
+function monthEntries(){ var k=monthKey(view); return state.entries.filter(function(e){ return e.date.indexOf(k)===0; }); }
+function sum(list,t){ return list.filter(function(e){return e.type===t;}).reduce(function(s,e){return s+e.amount;},0); }
+
+function render(){
+  var S = state.settings;
+  $("monthLabel").textContent = view.getFullYear()+"年"+(view.getMonth()+1)+"月";
+  var list = monthEntries();
+  var out = sum(list,"out"), inn = sum(list,"in");
+  var budget = Number(S.budget)||0, remain = budget-out;
+  $("remain").textContent = yen(remain);
+  $("remain").classList.toggle("neg", remain<0);
+  $("sOut").textContent=yen(out); $("sIn").textContent=yen(inn); $("sBudget").textContent=yen(budget);
+  var now = new Date(), isCur = monthKey(now)===monthKey(view);
+  var dim = new Date(view.getFullYear(), view.getMonth()+1, 0).getDate();
+  var daysLeft = isCur ? dim-now.getDate()+1 : (view>now?dim:0);
+  $("perDay").textContent = daysLeft>0 ? yen(Math.max(0,remain)/daysLeft) : "—";
+  var pct = budget? Math.min(100,out/budget*100):0;
+  var m=$("meter"); m.style.width=pct+"%"; m.className = pct>=100?"over":pct>=80?"warn":"";
+  if(document.activeElement!==$("budget")) $("budget").value = budget;
+
+  var byCat = {};
+  list.forEach(function(e){ if(e.type==="out") byCat[e.cat]=(byCat[e.cat]||0)+e.amount; });
+  var rows = Object.keys(byCat).map(function(c){return [c,byCat[c]];}).sort(function(a,b){return b[1]-a[1];});
+  var max = rows.length? rows[0][1]:1;
+  $("cats").innerHTML = rows.length ? rows.map(function(r){
+    return '<div class="cat"><span>'+esc(r[0])+'</span><div class="bar"><i style="width:'+(r[1]/max*100).toFixed(1)+'%"></i></div><span class="num">'+yen(r[1])+'</span></div>'; }).join("")
+    : '<div class="empty">この月の支出はまだありません。</div>';
+
+  var days = {}, order = [];
+  list.slice().sort(function(a,b){ return b.date.localeCompare(a.date)||b.ts-a.ts; }).forEach(function(e){
+    if(!days[e.date]){ days[e.date]=[]; order.push(e.date); } days[e.date].push(e); });
+  var wk="日月火水木金土";
+  $("hist").innerHTML = order.length ? order.map(function(d){
+    var es=days[d], dt=new Date(d+"T00:00"), tot=sum(es,"out");
+    return '<div class="day"><h3><span>'+(dt.getMonth()+1)+'/'+dt.getDate()+'（'+wk[dt.getDay()]+'）</span><span class="num">支出 '+yen(tot)+'</span></h3>'+
+      es.map(function(e){ return '<div class="it"><span class="tag">'+esc(e.cat)+'</span><span class="memo">'+esc(e.memo||"—")+'</span><span class="amt num '+e.type+'">'+(e.type==="in"?"+":"-")+yen(e.amount).slice(1)+'</span><button data-del="'+esc(e.id)+'" aria-label="削除">×</button></div>'; }).join("")+'</div>';
+  }).join("") : '<div class="empty">まだ記録がありません。上の入力欄に「ランチ 850」と打って Enter で記録できます。</div>';
+
+  renderChips(); renderQuick(); renderFixed(); updatePreview(); renderBackupInfo();
+}
+function renderChips(){
+  var cats = type==="in"?IN_CATS:CATS;
+  $("catChips").innerHTML = cats.map(function(c){ return '<button class="chip" data-cat="'+c+'" aria-pressed="'+(pickedCat===c)+'">'+c+'</button>'; }).join("");
+}
+var quickItems = [];
+function renderQuick(){
+  var counts = {}, keys = [];
+  state.entries.slice().sort(function(a,b){return b.ts-a.ts;}).slice(0,300).forEach(function(e){
+    var k=JSON.stringify([e.type,e.cat,e.memo,e.amount]);
+    if(!counts[k]){ counts[k]=0; keys.push(k); } counts[k]++;
+  });
+  var items = keys.sort(function(a,b){return counts[b]-counts[a];}).slice(0,6).map(function(k){ var a=JSON.parse(k); return {type:a[0],cat:a[1],memo:a[2],amount:a[3]}; });
+  if(items.length<4){
+    [{type:"out",cat:"食費",memo:"コンビニ",amount:500},{type:"out",cat:"外食",memo:"ランチ",amount:900},{type:"out",cat:"食費",memo:"スーパー",amount:2500},{type:"out",cat:"交通",memo:"電車",amount:300}]
+      .forEach(function(d){ if(items.length<6 && !items.some(function(i){return i.memo===d.memo;})) items.push(d); });
+  }
+  quickItems = items;
+  $("quick").innerHTML = items.map(function(i,n){ return '<button data-q="'+n+'"><span class="num" style="font-weight:700">'+(i.type==="in"?"+":"")+yen(i.amount)+'</span><small>'+esc(i.memo||i.cat)+' · '+esc(i.cat)+'</small></button>'; }).join("");
+}
+function renderFixed(){
+  var S=state.settings, f=S.fixed||[];
+  $("fixedList").innerHTML = f.length ? f.map(function(x,i){ return '<div class="fx"><span>'+esc(x.name)+' <span class="tag">'+esc(x.cat)+'</span></span><span><span class="num">'+yen(x.amount)+'</span><button data-fxdel="'+i+'" aria-label="'+esc(x.name)+'を削除">×</button></span></div>'; }).join("")
+    : '<div class="empty">家賃や通信費などを登録しておくと、毎月ボタン1つで記録できます。</div>';
+  var done = S.fixedDone && S.fixedDone[monthKey(view)];
+  var total = f.reduce(function(s,x){return s+x.amount;},0);
+  $("fxRun").disabled = !f.length || !!done;
+  $("fxStatus").textContent = done ? (view.getMonth()+1)+"月分は記録済みです" : f.length ? "合計 "+yen(total)+"（"+f.length+"件）" : "";
+}
+function renderBackupInfo(){
+  var lb = state.lastBackup;
+  $("lastBackup").textContent = lb ? " 最終バックアップ: "+new Date(lb).toLocaleDateString("ja-JP") : " まだバックアップしていません。";
+  $("backupHint").hidden = !(state.entries.length>=10 && Date.now()-lb > 14*864e5);
+}
+function updatePreview(){
+  var p = parse($("q").value), ok = p && p.amount>0;
+  $("addBtn").disabled = !ok;
+  if(!p){ $("preview").textContent="メモと金額を続けて打って Enter。カテゴリは自動で選びます。"; return; }
+  if(!ok){ $("preview").textContent="金額が見つかりません。数字を入れてください。"; return; }
+  var d = new Date(p.date+"T00:00");
+  $("preview").innerHTML = (p.type==="in"?"収入":"支出")+' <b class="num">'+yen(p.amount)+'</b> ／ <b>'+esc(p.cat)+'</b>'+(p.memo?" ／ "+esc(p.memo):"")+" ／ "+(d.getMonth()+1)+"/"+d.getDate();
+}
+
+/* ---------- actions ---------- */
+var toastTimer;
+function toast(msg, ids){
+  lastAddedIds = ids||[];
+  $("toastMsg").textContent = msg; $("toastUndo").hidden = !lastAddedIds.length;
+  $("toast").hidden = false; clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ $("toast").hidden=true; }, 4500);
+}
+function addEntries(list, msg){
+  var ids=[], t=Date.now();
+  list.forEach(function(e,i){ var id=newId()+i; ids.push(id); state.entries.push({id:id,type:e.type,amount:e.amount,cat:e.cat,memo:e.memo||"",date:e.date,ts:t+i}); });
+  persist(); render(); toast(msg, ids);
+}
+function submitQuick(){
+  var p = parse($("q").value); if(!p||!(p.amount>0)) return;
+  addEntries([p], p.cat+" "+yen(p.amount)+" を記録しました");
+  $("q").value=""; pickedCat=null; renderChips(); updatePreview(); $("q").focus();
+}
+$("qform").addEventListener("submit", function(e){ e.preventDefault(); submitQuick(); });
+$("q").addEventListener("input", updatePreview);
+document.querySelector(".seg").addEventListener("click", function(e){
+  var b=e.target.closest("button"); if(!b) return;
+  type=b.dataset.t; pickedCat=null;
+  document.querySelectorAll(".seg button").forEach(function(x){ x.setAttribute("aria-pressed", String(x===b)); });
+  renderChips(); updatePreview();
+});
+$("catChips").addEventListener("click", function(e){
+  var b=e.target.closest("[data-cat]"); if(!b) return;
+  pickedCat = pickedCat===b.dataset.cat?null:b.dataset.cat; renderChips(); updatePreview();
+});
+$("quick").addEventListener("click", function(e){
+  var b=e.target.closest("[data-q]"); if(!b) return;
+  var i=quickItems[+b.dataset.q];
+  addEntries([{type:i.type,amount:i.amount,cat:i.cat,memo:i.memo,date:$("date").value||today()}], (i.memo||i.cat)+" "+yen(i.amount)+" を記録しました");
+});
+$("hist").addEventListener("click", function(e){
+  var b=e.target.closest("[data-del]"); if(!b) return;
+  state.entries = state.entries.filter(function(x){ return x.id!==b.dataset.del; });
+  persist(); render(); toast("削除しました");
+});
+$("toastUndo").addEventListener("click", function(){
+  var ids=lastAddedIds; lastAddedIds=[]; $("toast").hidden=true;
+  state.entries = state.entries.filter(function(x){ return ids.indexOf(x.id)<0; });
+  persist(); render(); toast("取り消しました");
+});
+$("prevM").onclick=function(){ view.setMonth(view.getMonth()-1); render(); };
+$("nextM").onclick=function(){ view.setMonth(view.getMonth()+1); render(); };
+$("budget").addEventListener("change", function(){ state.settings.budget=Math.max(0,+$("budget").value||0); persist(); render(); });
+$("fxCat").innerHTML = CATS.map(function(c){ return "<option>"+c+"</option>"; }).join("");
+$("fxCat").value="住まい";
+$("fxName").addEventListener("input", function(){ var v=$("fxName").value, k=KW.find(function(k){return k[1].test(v);}); if(k) $("fxCat").value=k[0]; });
+$("fxForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  var name=$("fxName").value.trim(), amount=Math.round(+$("fxAmt").value);
+  if(!name||!(amount>0)){ toast("名前と金額を入れてください"); return; }
+  state.settings.fixed.push({name:name,amount:amount,cat:$("fxCat").value});
+  $("fxName").value=""; $("fxAmt").value=""; persist(); render();
+});
+$("fixedList").addEventListener("click", function(e){
+  var b=e.target.closest("[data-fxdel]"); if(!b) return;
+  state.settings.fixed.splice(+b.dataset.fxdel,1); persist(); render();
+});
+$("fxRun").addEventListener("click", function(){
+  var k=monthKey(view), f=state.settings.fixed; if(!f.length) return;
+  state.settings.fixedDone[k]=true;
+  addEntries(f.map(function(x){ return {type:"out",amount:x.amount,cat:x.cat,memo:x.name,date:k+"-01"}; }), "固定費 "+f.length+"件を記録しました");
+});
+function copyText(text, okMsg, area){
+  function fallback(){
+    if(area){ area.value=text; area.focus(); area.select(); toast("テキストを選択しました。コピーして保存してください"); }
+    else toast("コピーできませんでした");
+  }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){ toast(okMsg); }, fallback);
+  } else fallback();
+}
+$("copyCsv").addEventListener("click", function(){
+  var rows=[["日付","種別","カテゴリ","メモ","金額"]].concat(monthEntries().sort(function(a,b){return a.date.localeCompare(b.date);}).map(function(e){return [e.date,e.type==="in"?"収入":"支出",e.cat,e.memo,e.amount];}));
+  var csv=rows.map(function(r){ return r.map(function(v){ v=String(v); return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v; }).join(","); }).join("\n");
+  copyText(csv, "CSVをコピーしました。表計算ソフトに貼り付けできます");
+});
+
+/* ---------- backup ---------- */
+function backupJson(){ return JSON.stringify({app:"sasatto-kakeibo", version:1, exportedAt:new Date().toISOString(), entries:state.entries, settings:state.settings}); }
+function markBackup(){ state.lastBackup=Date.now(); persist(); renderBackupInfo(); }
+function doExport(){
+  try{
+    var blob = new Blob([backupJson()], {type:"application/json"});
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "家計簿バックアップ_"+today()+".json";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
+    markBackup(); toast("バックアップファイルを保存しました");
+  }catch(e){ toast("保存できませんでした。テキストでのバックアップを使ってください"); }
+}
+$("exportFile").addEventListener("click", doExport);
+$("hintBackup").addEventListener("click", function(){ $("settingsBox").open=true; doExport(); });
+$("copyBackup").addEventListener("click", function(){ copyText(backupJson(), "バックアップをコピーしました。メモアプリなどに貼り付けて保存してください", $("pasteBox")); markBackup(); });
+function restore(text){
+  try{
+    var s = JSON.parse(text);
+    var n = normalize({entries:s.entries, settings:s.settings, lastBackup:Date.now()});
+    state = n; persist(); render(); toast(n.entries.length+"件の記録を復元しました");
+    return true;
+  }catch(e){ toast("読み込めませんでした。この家計簿のバックアップか確認してください"); return false; }
+}
+$("importFileBtn").addEventListener("click", function(){ $("importFile").click(); });
+$("importFile").addEventListener("change", function(){
+  var f=this.files[0]; if(!f) return;
+  var r=new FileReader(); r.onload=function(){ restore(String(r.result)); }; r.readAsText(f);
+  this.value="";
+});
+$("pasteRestore").addEventListener("click", function(){ if(restore($("pasteBox").value)) $("pasteBox").value=""; });
+
+/* ---------- wipe ---------- */
+function showWipe(on){ $("wipe").hidden=on; $("wipeYes").hidden=!on; $("wipeNo").hidden=!on; }
+$("wipe").onclick=function(){ showWipe(true); };
+$("wipeNo").onclick=function(){ showWipe(false); };
+$("wipeYes").onclick=function(){
+  state={entries:[], settings:{budget:150000, fixed:[], fixedDone:{}}, lastBackup:0};
+  persist(); showWipe(false); render(); toast("すべて削除しました");
+};
+
+/* ---------- start ---------- */
+load();
+$("noStore").hidden = storageOk;
+$("date").value = today();
+render();
+})();
+</script>
+</body>
+</html>

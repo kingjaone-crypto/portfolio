@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+  <!-- ゆるふわロング（ラベンダーアッシュ） -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#efe9ff"/>
+      <stop offset="1" stop-color="#dcd2ff"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#bg)"/>
+  <circle cx="200" cy="170" r="122" fill="#ffffff" opacity=".55"/>
+  <path d="M64 200 Q64 214 78 214 Q64 214 64 228 Q64 214 50 214 Q64 214 64 200Z" fill="#ffffff"/>
+  <path d="M336 70 Q336 82 348 82 Q336 82 336 94 Q336 82 324 82 Q336 82 336 70Z" fill="#ffffff"/>
+  <circle cx="90" cy="70" r="5" fill="#ffffff"/>
+
+  <path d="M140 150 C130 90 170 74 200 74 C230 74 270 90 260 150 C268 190 284 230 274 300 L126 300 C116 230 132 190 140 150 Z" fill="#a593c2"/>
+  <path d="M130 220 C118 240 136 256 124 276 M270 220 C282 240 264 256 276 276" stroke="#8f7cb0" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <rect x="186" y="205" width="28" height="34" fill="#ffe3d3"/>
+  <path d="M150 300 C156 252 176 234 200 234 C224 234 244 252 250 300 Z" fill="#fff6fb"/>
+  <path d="M188 236 Q200 252 212 236" stroke="#ffc2dc" stroke-width="4" fill="none"/>
+  <ellipse cx="200" cy="162" rx="50" ry="57" fill="#ffe8da"/>
+  <path d="M146 152 C146 100 176 84 204 84 C236 84 256 104 254 152 C240 120 210 110 180 124 C164 132 154 142 146 152 Z" fill="#a593c2"/>
+  <path d="M228 106 L240 114 L228 122 Z M252 106 L240 114 L252 122 Z" fill="#ff7ab6"/>
+  <circle cx="240" cy="114" r="4" fill="#ff9ccf"/>
+  <path d="M176 166 Q185 158 194 166 M206 166 Q215 158 224 166" stroke="#5a3a3a" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <circle cx="174" cy="184" r="8" fill="#ffadc6" opacity=".75"/>
+  <circle cx="226" cy="184" r="8" fill="#ffadc6" opacity=".75"/>
+  <path d="M194 192 Q200 198 206 192" stroke="#c45a6e" stroke-width="3" fill="none" stroke-linecap="round"/>
+</svg>

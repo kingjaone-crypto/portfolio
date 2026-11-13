@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+  <!-- ベレー帽×ショート（ダークブラウン） -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e6f2ff"/>
+      <stop offset="1" stop-color="#cfe3ff"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#bg)"/>
+  <circle cx="200" cy="170" r="122" fill="#ffffff" opacity=".55"/>
+  <path d="M72 200 Q72 214 86 214 Q72 214 72 228 Q72 214 58 214 Q72 214 72 200Z" fill="#ffffff"/>
+  <path d="M332 70 Q332 82 344 82 Q332 82 332 94 Q332 82 320 82 Q332 82 332 70Z" fill="#ffffff"/>
+  <path transform="translate(80 70)" d="M0 4 C-4 -4 -14 -2 -12 6 C-11 11 -4 15 0 19 C4 15 11 11 12 6 C14 -2 4 -4 0 4Z" fill="#ff9cc6"/>
+
+  <path d="M142 166 C135 106 168 86 200 86 C232 86 265 106 258 166 C258 182 254 192 248 198 L152 198 C146 192 142 182 142 166 Z" fill="#5c4033"/>
+  <rect x="186" y="205" width="28" height="34" fill="#ffe3d3"/>
+  <path d="M106 300 C116 248 160 232 200 232 C240 232 284 248 294 300 Z" fill="#3f4a6b"/>
+  <path d="M184 232 L200 252 L216 232" fill="#ffffff"/>
+  <ellipse cx="200" cy="162" rx="50" ry="57" fill="#ffe8da"/>
+  <path d="M148 146 C150 108 174 96 200 96 C228 96 252 108 252 150 C236 132 214 126 196 132 C180 126 160 132 148 146 Z" fill="#5c4033"/>
+  <ellipse cx="196" cy="100" rx="70" ry="24" fill="#e85d75" transform="rotate(-10 196 100)"/>
+  <path d="M132 112 Q196 128 262 100" stroke="#cf4862" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <rect x="186" y="66" width="8" height="12" rx="3" fill="#e85d75" transform="rotate(-10 190 72)"/>
+  <path d="M176 166 Q185 158 194 166 M206 166 Q215 158 224 166" stroke="#5a3a3a" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <circle cx="174" cy="184" r="8" fill="#ffadc6" opacity=".75"/>
+  <circle cx="226" cy="184" r="8" fill="#ffadc6" opacity=".75"/>
+  <path d="M194 192 Q200 198 206 192" stroke="#c45a6e" stroke-width="3" fill="none" stroke-linecap="round"/>
+</svg>
