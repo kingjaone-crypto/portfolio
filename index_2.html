@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-site-verification" content="2ms6gRLLsu82Leg4yWKLNpQrtMcZ-zJkxq-6xdYXpEQ" />
+<title>Lucky Butterfly Design — Web Design &amp; Development</title>
+<meta name="description" content="ちいさなお店と個人のための、ウェブサイトのデザインと実装。ヒアリングから公開まで一人で担当します。">
+<meta property="og:title" content="Lucky Butterfly Design — Web Design &amp; Development">
+<meta property="og:description" content="ちいさなお店と個人のための、ウェブサイトのデザインと実装。">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#F5F2EC">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="ラッキーバタフライデザイン">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="butterfly" viewBox="0 0 32 32">
+    <g fill="currentColor">
+      <path d="M15.2 15.2C13 9.6 8.6 5 4.4 5.2 1.6 5.4 1.4 9 3.4 12.2c1.8 2.9 6 4.2 11.8 3z"/>
+      <path d="M16.8 15.2C19 9.6 23.4 5 27.6 5.2c2.8.2 3 3.8 1 7-1.8 2.9-6 4.2-11.8 3z"/>
+      <path d="M15.2 16.8c-4.4.2-8.4 1.8-9.4 5.2-.8 2.8 1.4 4.8 4 3.8 2.8-1.1 4.8-4.6 5.4-9z" opacity=".72"/>
+      <path d="M16.8 16.8c4.4.2 8.4 1.8 9.4 5.2.8 2.8-1.4 4.8-4 3.8-2.8-1.1-4.8-4.6-5.4-9z" opacity=".72"/>
+    </g>
+    <rect x="15.25" y="10" width="1.5" height="13" rx=".75" fill="currentColor"/>
+    <path d="M15.6 10.4 13.4 6.4M16.4 10.4l2.2-4" stroke="currentColor" stroke-width="1" stroke-linecap="round" fill="none"/>
+  </symbol>
+</svg>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top" aria-label="ラッキーバタフライデザイン トップへ">
+      <svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><use href="#butterfly"/></svg>
+      <span class="logo-text"><span class="logo-en">Lucky Butterfly Design</span><span class="logo-jp">ラッキーバタフライデザイン</span></span>
+    </a>
+    <nav class="nav" aria-label="メインメニュー">
+      <a href="#works">Works</a>
+      <a href="#services">Services</a>
+      <a href="#process">Process</a>
+      <a href="#about">About</a>
+      <a class="nav-cta" href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero wrap">
+    <p class="eyebrow"><span class="dot" aria-hidden="true"></span>ご依頼受付中 — 2026</p>
+    <h1 class="hero-title">
+      <span class="en">Web Design</span>
+      <span class="en"><em>&amp;</em> Development</span>
+    </h1>
+    <div class="hero-foot">
+      <p class="hero-lead">ちいさなお店と個人のための、<br>伝わるウェブサイトをつくっています。<br>デザインから実装・公開まで、ひとりで一貫して担当します。</p>
+      <a class="btn" href="#works">制作実績を見る <span aria-hidden="true">↓</span></a>
+    </div>
+  </section>
+
+  <section id="works" class="section wrap">
+    <div class="section-head">
+      <h2><span class="num">01</span>Works</h2>
+      <p>制作実績。カードを開くと実際に動くページをご覧いただけます。</p>
+    </div>
+
+    <ul class="works">
+      <li class="work reveal">
+        <a href="works/pomme/" target="_blank" rel="noopener">
+          <div class="frame">
+            <div class="frame-bar"><i></i><i></i><i></i><span>hair salon Pomme</span></div>
+            <div class="frame-view"><iframe src="works/pomme/" title="hair salon Pomme のプレビュー" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div>
+          </div>
+          <div class="work-meta">
+            <h3>hair salon Pomme</h3>
+            <p>ちいさくてかわいい美容室のサイト。パステルの配色とイラストで、初めてでも入りやすい雰囲気に。</p>
+            <ul class="tags"><li>Design</li><li>HTML/CSS</li><li>Responsive</li></ul>
+          </div>
+        </a>
+      </li>
+      <li class="work reveal">
+        <a href="works/kakeibo/" target="_blank" rel="noopener">
+          <div class="frame">
+            <div class="frame-bar"><i></i><i></i><i></i><span>ささっと家計簿</span></div>
+            <div class="frame-view"><iframe src="works/kakeibo/" title="ささっと家計簿 のプレビュー" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div>
+          </div>
+          <div class="work-meta">
+            <h3>ささっと家計簿</h3>
+            <p>「ランチ 850」と打つだけで記録できる家計簿アプリ。カテゴリ自動判定、グラフ、CSV出力まで1ファイルで動きます。</p>
+            <ul class="tags"><li>Web App</li><li>JavaScript</li><li>UI Design</li></ul>
+          </div>
+        </a>
+      </li>
+      <li class="work reveal">
+        <a href="works/salon-classic/" target="_blank" rel="noopener">
+          <div class="frame">
+            <div class="frame-bar"><i></i><i></i><i></i><span>Hair Salon — Classic</span></div>
+            <div class="frame-view"><iframe src="works/salon-classic/" title="Hair Salon Classic のプレビュー" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div>
+          </div>
+          <div class="work-meta">
+            <h3>Hair Salon — Classic</h3>
+            <p>大人向けサロンのテンプレート。モノトーンとゴールドで落ち着いた高級感を、明朝体の見出しで品よく。</p>
+            <ul class="tags"><li>Design</li><li>Template</li><li>HTML/CSS</li></ul>
+          </div>
+        </a>
+      </li>
+      <li class="work reveal">
+        <a href="works/bonbon/" target="_blank" rel="noopener">
+          <div class="frame">
+            <div class="frame-bar"><i></i><i></i><i></i><span>Salon Bonbon</span></div>
+            <div class="frame-view"><iframe src="works/bonbon/" title="Salon Bonbon のプレビュー" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div>
+          </div>
+          <div class="work-meta">
+            <h3>Salon Bonbon</h3>
+            <p>ピンクを基調にしたポップな美容室サイト。スタイルギャラリーで仕上がりのイメージが伝わる構成に。</p>
+            <ul class="tags"><li>Design</li><li>HTML/CSS</li><li>Gallery</li></ul>
+          </div>
+        </a>
+      </li>
+    </ul>
+  </section>
+
+  <section id="services" class="section wrap">
+    <div class="section-head">
+      <h2><span class="num">02</span>Services</h2>
+      <p>できること。</p>
+    </div>
+    <div class="services">
+      <article class="service reveal">
+        <h3><span class="en">Design</span>デザイン</h3>
+        <p>お店の雰囲気やお客さまの層に合わせて、配色・書体・写真の見せ方を決めます。スマートフォンで見たときの読みやすさを最優先にします。</p>
+      </article>
+      <article class="service reveal">
+        <h3><span class="en">Development</span>実装</h3>
+        <p>HTML / CSS / JavaScript で、軽くて表示の速いサイトに仕上げます。あとから文章や写真を差し替えやすい作りにします。</p>
+      </article>
+      <article class="service reveal">
+        <h3><span class="en">Launch</span>公開・運用</h3>
+        <p>GitHub での管理と Cloudflare での公開まで対応。独自ドメインの設定や、公開後の小さな修正もご相談ください。</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="process" class="section wrap">
+    <div class="section-head">
+      <h2><span class="num">03</span>Process</h2>
+      <p>ご依頼から公開までの流れ。</p>
+    </div>
+    <ol class="process">
+      <li class="reveal"><span class="step">01</span><h3>ヒアリング</h3><p>お店のこと、伝えたいこと、参考にしたいサイトを伺います。</p></li>
+      <li class="reveal"><span class="step">02</span><h3>構成</h3><p>載せる内容とページの順番を決め、ラフをお見せします。</p></li>
+      <li class="reveal"><span class="step">03</span><h3>デザイン</h3><p>実際の見た目をつくり、確認しながら調整します。</p></li>
+      <li class="reveal"><span class="step">04</span><h3>実装</h3><p>スマホ・PC両方で動くページとして組み上げます。</p></li>
+      <li class="reveal"><span class="step">05</span><h3>公開</h3><p>Cloudflare で公開し、更新のしかたもお伝えします。</p></li>
+    </ol>
+  </section>
+
+  <section id="about" class="section wrap about">
+    <div class="section-head">
+      <h2><span class="num">04</span>About</h2>
+    </div>
+    <div class="about-body reveal">
+      <p class="about-lead">見た目のきれいさだけでなく、<br>「予約したくなる」「また来たくなる」を<br>いっしょに考えるのが好きです。</p>
+      <div class="about-text">
+        <p>ウェブデザイナー／フロントエンド実装。美容室や個人店のサイト、ちょっとした便利ツールを中心に制作しています。</p>
+        <dl class="skills">
+          <dt>Design</dt><dd>レイアウト設計、配色、タイポグラフィ、SVGイラスト</dd>
+          <dt>Code</dt><dd>HTML, CSS, JavaScript, レスポンシブ対応</dd>
+          <dt>Tools</dt><dd>Git / GitHub, Cloudflare Pages</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="section wrap contact">
+    <div class="contact-card reveal">
+      <h2 class="contact-title"><span class="en">Let’s make<br><em>something</em> together.</span></h2>
+      <p>ウェブサイトの新規制作・リニューアル、お気軽にご相談ください。</p>
+      <a class="btn btn-lg" href="mailto:hello@example.com">メールで相談する <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer wrap">
+  <p>© <span id="year">2026</span> ラッキーバタフライデザイン</p>
+  <a href="#top">Back to top ↑</a>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>
